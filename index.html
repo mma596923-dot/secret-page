@@ -659,7 +659,11 @@ var m=BK.filter(function(b){return (b.t+" "+b.a).toLowerCase().indexOf(v)>-1});r
 r.innerHTML=m.length?m.slice(0,6).map(function(b){return '<a class="so" href="#/book/'+b.id+'"><span class="sw" style="--c:'+b.c+'"></span><b>'+b.t+'</b><small>'+b.a+' · '+money(b.p)+'</small></a>'}).join("")+(m.length>6?'<a class="so more" href="#/catalog?q='+encodeURIComponent(q.value.trim())+'">Барлығы: '+m.length+' кітап →</a>':""):'<p class="lqh" style="padding:14px">Ештеңе табылмады</p>'}
 q.addEventListener("input",show);var sb=$("#sbtn");if(sb)sb.addEventListener("click",function(){if(q.value.trim())location.hash="#/catalog?q="+encodeURIComponent(q.value.trim());else q.focus()});
 q.addEventListener("keydown",function(e){if(e.key=="Enter"&&q.value.trim())location.hash="#/catalog?q="+encodeURIComponent(q.value.trim())})}
-`
+var CR_VS=`attribute vec2 aCrease;uniform float uC;uniform float uSeed;uniform vec3 uHover;varying vec2 vUv;varying vec3 vView;varying float vAO;
+const float RMAX=0.8660254;const float PI=3.14159265;
+void main(){
+vUv=uv;vec2 p=position.xy;float c=clamp(uC,0.0,1.0);float bend=sin(PI*c);float r=length(p);float e=r/RMAX;
+float th=atan(p.y+1e-5,p.x+1e-5);
 float shrink=1.0-0.17*smoothstep(0.0,0.7,c);
 float Phi=max(mix(0.0,2.8,smoothstep(0.04,0.9,c)),0.0015);
 float lump=1.0+c*(0.09*sin(3.0*th+uSeed*6.283)+0.06*sin(5.0*th-uSeed*17.0));
